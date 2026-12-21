@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Somnia 夢汐｜把今天放下，讓夜晚接住你</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--cyan:#8fe8f2;--purple:#b7a6f6;--ink:#eef2ff;--muted:#c3c8e8}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;background:radial-gradient(1100px 600px at 78% -10%,#2a1e6e 0%,transparent 60%),radial-gradient(900px 700px at 8% 110%,#241a63 0%,transparent 55%),linear-gradient(180deg,#05031a 0%,#0a0630 45%,#120a42 100%)}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
+.scene{position:fixed;inset:auto 0 0 0;height:52vh;z-index:0;pointer-events:none}
+.scene svg{width:100%;height:100%;display:block}
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 32% 8%,#fff8,transparent),radial-gradient(1.5px 1.5px at 55% 22%,#cfe9ff99,transparent),radial-gradient(1px 1px at 72% 12%,#fff7,transparent),radial-gradient(1.5px 1.5px at 88% 30%,#fff8,transparent),radial-gradient(1px 1px at 45% 38%,#fff6,transparent),radial-gradient(1px 1px at 6% 45%,#fff7,transparent),radial-gradient(1.5px 1.5px at 95% 8%,#e6dcff99,transparent)}
+.shoot{position:fixed;width:130px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#dff4ff);transform:rotate(-32deg);z-index:0;pointer-events:none;opacity:.8}
+.shoot.s1{top:16%;left:2%}.shoot.s2{top:7%;right:16%;width:90px}.shoot.s3{top:44%;left:43%;width:80px;opacity:.55}
+.wrap{position:relative;z-index:2;max-width:1600px;margin:0 auto;padding:26px 72px 34px}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid #ffffff22}
+.brand{display:flex;gap:16px;align-items:center}
+.logo{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#eaf6ff;background:radial-gradient(circle at 35% 35%,#4b3fa8,#17104a);box-shadow:0 0 24px #6d5cff66,inset 0 0 0 1px #ffffff33}
+.brand h2{font-size:27px;letter-spacing:.06em;font-weight:600}
+.brand small{display:block;font-size:11px;letter-spacing:.34em;color:var(--muted);margin-top:4px}
+.nav{display:flex;gap:16px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:999px;font-size:16px;font-weight:600;transition:.25s;white-space:nowrap}
+.btn-primary{color:#141038;background:linear-gradient(92deg,#d9c8ff,#8fe8f2);box-shadow:0 8px 30px #63d8e855}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px #63d8e877}
+.btn-ghost{border:1px solid #b7a6f688;background:#ffffff0d;backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:#ffffff1c}
+.layout{display:grid;grid-template-columns:1.02fr .98fr;gap:72px;padding-top:64px}
+.eyebrow{color:var(--cyan);letter-spacing:.32em;font-size:14px;display:flex;align-items:center;gap:16px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--cyan)}
+.hero h1{position:relative;font-size:clamp(54px,5.4vw,86px);line-height:1.28;font-weight:700;margin:34px 0 30px;letter-spacing:.02em}
+.hero h1 .accent{background:linear-gradient(92deg,#c9a7ff,#8fb7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.orbit{position:absolute;right:-30px;top:44%;width:340px;height:120px;border:1.5px solid #b7a6f655;border-radius:50%;transform:rotate(-14deg);pointer-events:none}
+.orbit::after{content:"✦";position:absolute;right:26px;bottom:-8px;color:#d9c8ff;font-size:22px}
+.hero p{font-size:19px;line-height:2;color:#dde3ff}
+.hero-actions{display:flex;gap:20px;margin-top:44px;flex-wrap:wrap}
+.hero-actions .btn{padding:19px 40px;font-size:17px}
+.right{display:flex;flex-direction:column;gap:30px}
+.card{border-radius:30px;padding:34px 38px;background:linear-gradient(160deg,#2b217066,#14103888);border:1px solid #9d8cff55;box-shadow:0 24px 60px #00000066,inset 0 1px 0 #ffffff2a;backdrop-filter:blur(14px)}
+.kicker{color:var(--cyan);letter-spacing:.26em;font-size:13px;margin-bottom:16px}
+.card h3{font-size:30px;font-weight:600;margin-bottom:26px}
+.mood-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mood-btn{position:relative;padding:26px 6px 20px;border-radius:18px;border:1px solid #ffffff2a;background:#ffffff0a;font-size:17px;display:flex;flex-direction:column;align-items:center;gap:12px;transition:.25s}
+.mood-btn .ic{font-size:27px;line-height:1}
+.mood-btn:hover{background:#ffffff17}
+.mood-btn[aria-pressed="true"]{border-color:#a78bfa;background:linear-gradient(165deg,#4c2f9e88,#1d145eaa);box-shadow:0 0 0 1px #a78bfa,0 10px 30px #6d5cff55}
+.mood-btn[aria-pressed="true"]::after{content:"✓";position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:var(--cyan);color:#141038;font-size:14px;font-weight:800;display:grid;place-items:center}
+.chips{display:none;gap:12px;margin-top:18px;flex-wrap:wrap}
+.chip{padding:10px 20px;border-radius:999px;border:1px solid #8fe8f266;background:#8fe8f214;font-size:15px;transition:.2s}
+.chip[aria-pressed="true"]{background:var(--cyan);color:#141038;font-weight:700}
+.note-bar{margin-top:22px;padding:19px 24px;border-radius:16px;border:1px solid #ffffff26;background:#0a0630aa;color:#dbe2ff;font-size:16px;line-height:1.7}
+.fallback{margin-top:14px;color:var(--muted);font-size:14px}
+.fallback:hover{color:var(--cyan)}
+.breath-sub{color:var(--muted);font-size:17px;margin:-12px 0 8px}
+.breath-body{display:grid;grid-template-columns:230px 1fr;gap:36px;align-items:center}
+.orb-wrap{position:relative;width:220px;height:220px;display:grid;place-items:center}
+.orb-ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid #9d8cff66}
+.orb-ring::after{content:"";position:absolute;inset:14px;border-radius:50%;border:1px dashed #8fe8f244}
+.orb{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 35% 30%,#bdeffb,#7cc7ff 45%,#8b6ff0 100%);box-shadow:0 0 55px #7cc7ff88;transition:transform 1s ease-in-out}
+#breathStage.active.inhale .orb{transform:scale(1.28);transition-duration:4s}
+#breathStage.active.hold .orb{transform:scale(1.28);transition-duration:7s}
+#breathStage.active.exhale .orb{transform:scale(.92);transition-duration:8s}
+.orb .phase{font-size:15px;font-weight:700;color:#141038}
+.orb .timer{font-size:21px;font-weight:800;color:#141038;letter-spacing:.08em}
+.breath-info h4{font-size:20px;margin-bottom:16px}
+.breath-info ul{list-style:none;color:#dbe2ff;line-height:2.1;font-size:16px;border-left:1px solid #ffffff2a;padding-left:22px;margin-bottom:24px}
+.breath-controls{display:flex;gap:16px;flex-wrap:wrap}
+footer{position:relative;z-index:2;text-align:center;color:#aab2dd;font-size:13px;line-height:2;padding:26px 20px 8px}
+footer a{color:var(--cyan);font-weight:700}
+@media(max-width:1100px){.wrap{padding:22px 34px}.layout{gap:44px}.hero h1{font-size:52px}}
+@media(max-width:900px){
+ .wrap{padding:20px 20px 28px}header{flex-wrap:wrap;gap:16px}.nav .btn{padding:12px 20px;font-size:14px}
+ .layout{grid-template-columns:1fr;padding-top:44px;gap:40px}.hero h1{font-size:44px}.orbit{display:none}
+ .card{padding:26px 22px}.mood-grid{grid-template-columns:repeat(2,1fr)}
+ .breath-body{grid-template-columns:1fr;justify-items:center;text-align:center}
+ .breath-info ul{border-left:none;padding-left:0}.breath-controls{justify-content:center}
+ .scene{height:34vh;opacity:.75}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<div class="shoot s1"></div><div class="shoot s2"></div><div class="shoot s3"></div>
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 1600 520" preserveAspectRatio="none">
+<defs>
+<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2170"/><stop offset="1" stop-color="#0a0630"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#cdbfff" stop-opacity=".8"/><stop offset="1" stop-color="#cdbfff" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="450" cy="235" r="150" fill="url(#glow)"/>
+<path d="M478 165a62 62 0 1 0 34 108 78 78 0 1 1-34-108z" fill="#f4ecff"/>
+<path d="M0 360 L240 250 L430 340 L640 265 L900 355 L1150 280 L1400 350 L1600 300 L1600 520 L0 520Z" fill="#1c1450" opacity=".85"/>
+<path d="M0 400 L300 315 L560 390 L860 320 L1180 395 L1600 340 L1600 520 L0 520Z" fill="#241a63" opacity=".9"/>
+<rect y="405" width="1600" height="115" fill="url(#lake)"/>
+<ellipse cx="455" cy="440" rx="90" ry="10" fill="#d9c8ff" opacity=".55"/>
+<ellipse cx="455" cy="465" rx="60" ry="7" fill="#b7a6f6" opacity=".4"/>
+<ellipse cx="455" cy="488" rx="38" ry="5" fill="#8fe8f2" opacity=".35"/>
+<g fill="#6d5cc9" opacity=".8">
+<ellipse cx="60" cy="470" rx="190" ry="70"/><ellipse cx="190" cy="505" rx="210" ry="65"/>
+<ellipse cx="1450" cy="465" rx="220" ry="75"/><ellipse cx="1300" cy="510" rx="200" ry="60"/>
+<ellipse cx="1010" cy="395" rx="150" ry="42" opacity=".6"/><ellipse cx="700" cy="385" rx="130" ry="36" opacity=".5"/>
+</g>
+<g fill="#8f7ce8" opacity=".65">
+<ellipse cx="120" cy="440" rx="130" ry="48"/><ellipse cx="1500" cy="430" rx="150" ry="52"/>
+</g>
+</svg>
+</div>
+<div class="wrap">
+<header>
+  <a class="brand" href="#" aria-label="Somnia 夢汐首頁">
+    <span class="logo" aria-hidden="true">☾</span>
+    <span><h2>Somnia 夢汐</h2><small>REST · DREAM · BE BETTER</small></span>
+  </a>
+  <nav class="nav" aria-label="主要連結">
+    <a class="btn btn-primary" href="./somnia.apk" download>▦ 下載 APK 安裝</a>
+    <a class="btn btn-ghost" href="https://somnia-zeta-eight.vercel.app/" target="_blank" rel="noopener">▭ 前往 Somnia 網站</a>
+  </nav>
+</header>
+<main class="layout">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="eyebrow">SOMNIA · DREAM WITHIN</div>
+    <h1 id="hero-title">把今天放下，<br><span class="accent">讓夜晚接住你。</span><span class="orbit" aria-hidden="true"></span></h1>
+    <p>有些思緒，不必全盤整理，<br>在月光與聲音之間，留一點溫柔的時間給自己。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="./somnia.apk" download>↓ 下載 APK 安裝</a>
+      <a class="btn btn-ghost" href="https://somnia-zeta-eight.vercel.app/" target="_blank" rel="noopener">◎ 前往 Somnia 網站</a>
+    </div>
+  </section>
+  <div class="right">
+    <section class="card" aria-labelledby="mood-title">
+      <div class="kicker">𝄜 01&nbsp; MOOD CHECK-IN</div>
+      <h3 id="mood-title">今夜的心情，像哪一片夢境？</h3>
+      <div class="mood-grid" role="group" aria-label="選擇今晚的心情">
+        <button class="mood-btn" type="button" data-mood="calm" aria-pressed="false"><span class="ic">☼</span>平靜</button>
+        <button class="mood-btn" type="button" data-mood="anxious" aria-pressed="false"><span class="ic">☁</span>焦慮</button>
+        <button class="mood-btn" type="button" data-mood="tired" aria-pressed="false"><span class="ic">☾</span>疲憊</button>
+        <button class="mood-btn" type="button" data-mood="chaotic" aria-pressed="false"><span class="ic">✧</span>混亂</button>
+      </div>
+      <div class="chips" id="chipsContainer" aria-label="情緒微標籤"></div>
+      <div class="note-bar" id="moodResponse" aria-live="polite">✎&nbsp; 寫一點想說的話，讓夢汐陪你度過這夜…</div>
+      <button class="fallback" id="fallbackMoodBtn" type="button">說不上來也沒關係，先陪我一下 →</button>
+    </section>
+    <section class="card" id="breathSection" aria-labelledby="breath-title">
+      <div class="kicker">◷ 02&nbsp; SLOW DOWN</div>
+      <h3 id="breath-title">4-7-8 呼吸引導</h3>
+      <p class="breath-sub">跟著節奏呼吸，讓身心慢慢放鬆。</p>
+      <div class="breath-body">
+        <div class="orb-wrap" id="breathStage" aria-label="呼吸動畫">
+          <div class="orb-ring"></div>
+          <div class="orb"><div><div class="phase" id="breathPhase">準備開始</div><div class="timer" id="breathTimer">4 / 7 / 8</div></div></div>
+        </div>
+        <div class="breath-info">
+          <h4>循環呼吸下來</h4>
+          <ul><li>吸氣 4 秒</li><li>屏氣 7 秒</li><li>呼氣 8 秒</li></ul>
+          <div class="breath-controls">
+            <button class="btn btn-primary" id="breathToggleBtn" type="button" aria-pressed="false">▶ 開始呼吸</button>
+            <button class="btn btn-ghost" id="breathResetBtn" type="button">■ 結束</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  Somnia 夢汐 · 給夜晚一個溫柔的停靠處<br>
+  本服務非醫療或心理諮商服務，亦不能取代專業協助。需要支持時，請撥打安心專線 <a href="tel:1925">1925</a>。
+</footer>
+</div>
+<script>
+const moodData={
+ calm:{message:"帶著這份平靜入睡吧，今晚的夢可以很輕。",chips:[]},
+ anxious:{message:"腦袋還轉個不停嗎？沒關係，先讓肩膀慢慢放鬆。",chips:[
+  {label:"腦袋停不下來",message:"念頭來了又走，不必急著抓住，也不必強迫自己停止思考。"},
+  {label:"胸口悶悶的",message:"如果舒服的話，試著慢慢吐氣，讓身體找到自己的節奏。"}]},
+ tired:{message:"今天辛苦了。若眼皮沉了，就允許自己休息一下。",chips:[
+  {label:"眼皮好重",message:"不用再完成什麼了，現在可以把休息留給自己。"},
+  {label:"連滑都累",message:"也許可以把手機放在一旁，讓夜晚安靜地陪你。"}]},
+ chaotic:{message:"事情好多好雜？先不用一次整理完，給自己一點空間。",chips:[
+  {label:"事情好雜",message:"把還沒完成的事暫時放在明天，今晚先照顧現在的自己。"},
+  {label:"捨不得睡",message:"夜晚的時間很珍貴，也別忘了把一點時間留給休息。"}]}
+};
+const moodButtons=[...document.querySelectorAll(".mood-btn")];
+const moodResponse=document.getElementById("moodResponse");
+const chipsContainer=document.getElementById("chipsContainer");
+function renderChips(chips){
+ chipsContainer.replaceChildren();
+ if(!chips.length){chipsContainer.style.display="none";return;}
+ chipsContainer.style.display="flex";
+ chips.forEach(item=>{
+  const chip=document.createElement("button");
+  chip.type="button";chip.className="chip";chip.textContent=item.label;
+  chip.setAttribute("aria-pressed","false");
+  chip.addEventListener("click",()=>{
+   chipsContainer.querySelectorAll(".chip").forEach(el=>el.setAttribute("aria-pressed","false"));
+   chip.setAttribute("aria-pressed","true");
+   moodResponse.textContent=item.message;
+  });
+  chipsContainer.appendChild(chip);
+ });
+}
+moodButtons.forEach(button=>{
+ button.addEventListener("click",()=>{
+  moodButtons.forEach(el=>el.setAttribute("aria-pressed","false"));
+  button.setAttribute("aria-pressed","true");
+  const data=moodData[button.dataset.mood];
+  moodResponse.textContent=data.message;
+  renderChips(data.chips);
+ });
+});
+document.getElementById("fallbackMoodBtn").addEventListener("click",()=>{
+ moodButtons.forEach(el=>el.setAttribute("aria-pressed","false"));
+ chipsContainer.replaceChildren();chipsContainer.style.display="none";
+ moodResponse.textContent="沒關係，不需要立刻說清楚自己的感受。先停留一下，跟著呼吸，把一點空間還給自己。";
+ document.getElementById("breathSection").scrollIntoView({behavior:"smooth",block:"center"});
+});
+const stage=document.getElementById("breathStage");
+const phaseLabel=document.getElementById("breathPhase");
+const timerLabel=document.getElementById("breathTimer");
+const toggleButton=document.getElementById("breathToggleBtn");
+const resetButton=document.getElementById("breathResetBtn");
+let running=false,phaseTimeout=null,tickInterval=null,remaining=0;
+function clearTimers(){clearTimeout(phaseTimeout);clearInterval(tickInterval);phaseTimeout=null;tickInterval=null;}
+function resetBreathing(){
+ clearTimers();running=false;remaining=0;
+ stage.classList.remove("active","inhale","hold","exhale");
+ phaseLabel.textContent="準備開始";timerLabel.textContent="4 / 7 / 8";
+ toggleButton.textContent="▶ 開始呼吸";toggleButton.setAttribute("aria-pressed","false");
+}
+function startPhase(name,seconds,className,next){
+ if(!running)return;
+ stage.classList.remove("inhale","hold","exhale");
+ stage.classList.add("active",className);
+ phaseLabel.textContent=name;remaining=seconds;timerLabel.textContent=remaining;
+ clearInterval(tickInterval);
+ tickInterval=setInterval(()=>{remaining--;if(remaining>0)timerLabel.textContent=remaining;},1000);
+ phaseTimeout=setTimeout(()=>{
+  clearInterval(tickInterval);tickInterval=null;
+  if(!running)return;
+  if(next){next();}
+  else{
+   running=false;
+   stage.classList.remove("active","inhale","hold","exhale");
+   phaseLabel.textContent="完成一個循環";timerLabel.textContent="休息一下";
+   toggleButton.textContent="▶ 再做一次";toggleButton.setAttribute("aria-pressed","false");
+  }
+ },seconds*1000);
+}
+function startBreathingCycle(){
+ startPhase("吸氣…",4,"inhale",()=>{
+  startPhase("屏氣…",7,"hold",()=>{
+   startPhase("緩緩呼氣…",8,"exhale",null);
+  });
+ });
+}
+toggleButton.addEventListener("click",()=>{
+ if(running){resetBreathing();return;}
+ running=true;
+ toggleButton.textContent="Ⅱ 停止練習";toggleButton.setAttribute("aria-pressed","true");
+ startBreathingCycle();
+});
+resetButton.addEventListener("click",resetBreathing);
+</script>
+</body>
+</html>
