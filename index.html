@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Somnia 夢汐｜把今天放下，讓夜晚接住你</title>
+<link rel="icon" type="image/png" href="assets/images/logo.png?v=2" />
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--cyan:#8fe8f2;--purple:#b7a6f6;--ink:#eef2ff;--muted:#c3c8e8}
@@ -18,7 +19,7 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
 .wrap{position:relative;z-index:2;max-width:1600px;margin:0 auto;padding:26px 72px 34px}
 header{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid #ffffff22}
 .brand{display:flex;gap:16px;align-items:center}
-.logo{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#eaf6ff;background:radial-gradient(circle at 35% 35%,#4b3fa8,#17104a);box-shadow:0 0 24px #6d5cff66,inset 0 0 0 1px #ffffff33}
+.w-10{width:2.5rem}.h-10{height:2.5rem}.rounded-full{border-radius:50%}.object-cover{object-fit:cover}
 .brand h2{font-size:27px;letter-spacing:.06em;font-weight:600}
 .brand small{display:block;font-size:11px;letter-spacing:.34em;color:var(--muted);margin-top:4px}
 .nav{display:flex;gap:16px}
@@ -50,7 +51,12 @@ header{display:flex;justify-content:space-between;align-items:center;padding-bot
 .chips{display:none;gap:12px;margin-top:18px;flex-wrap:wrap}
 .chip{padding:10px 20px;border-radius:999px;border:1px solid #8fe8f266;background:#8fe8f214;font-size:15px;transition:.2s}
 .chip[aria-pressed="true"]{background:var(--cyan);color:#141038;font-weight:700}
-.note-bar{margin-top:22px;padding:19px 24px;border-radius:16px;border:1px solid #ffffff26;background:#0a0630aa;color:#dbe2ff;font-size:16px;line-height:1.7}
+.mood-response{margin-top:22px;color:#dbe2ff;font-size:16px;line-height:1.7}
+.mood-response:empty{display:none}
+.note-bar{display:block;width:100%;min-height:110px;margin-top:22px;padding:19px 24px;border-radius:16px;border:1px solid #ffffff26;background:#0a0630aa;color:#fff;font:inherit;line-height:1.7;resize:vertical}
+.note-bar::placeholder{color:#dbe2ff;opacity:1}
+.note-save{margin-top:14px;padding:12px 24px;font-size:15px}
+.note-status{margin-top:10px;color:var(--cyan);font-size:14px;line-height:1.7}
 .fallback{margin-top:14px;color:var(--muted);font-size:14px}
 .fallback:hover{color:var(--cyan)}
 .breath-sub{color:var(--muted);font-size:17px;margin:-12px 0 8px}
@@ -111,7 +117,7 @@ footer a{color:var(--cyan);font-weight:700}
 <div class="wrap">
 <header>
   <a class="brand" href="#" aria-label="Somnia 夢汐首頁">
-    <span class="logo" aria-hidden="true">☾</span>
+    <img class="w-10 h-10 rounded-full object-cover" src="assets/images/logo.png" alt="" aria-hidden="true">
     <span><h2>Somnia 夢汐</h2><small>REST · DREAM · BE BETTER</small></span>
   </a>
   <nav class="nav" aria-label="主要連結">
@@ -140,7 +146,10 @@ footer a{color:var(--cyan);font-weight:700}
         <button class="mood-btn" type="button" data-mood="chaotic" aria-pressed="false"><span class="ic">✧</span>混亂</button>
       </div>
       <div class="chips" id="chipsContainer" aria-label="情緒微標籤"></div>
-      <div class="note-bar" id="moodResponse" aria-live="polite">✎&nbsp; 寫一點想說的話，讓夢汐陪你度過這夜…</div>
+      <div class="mood-response" id="moodResponse" aria-live="polite"></div>
+      <textarea class="note-bar" id="nightNoteInput" rows="3" placeholder="寫一點想說的話，讓夢汐陪你度過這夜…" aria-label="寫一點想說的話，讓夢汐陪你度過這夜…"></textarea>
+      <button class="btn btn-primary note-save" id="saveNightNoteBtn" type="button">留給今晚</button>
+      <p class="note-status" id="nightNoteStatus" aria-live="polite"></p>
       <button class="fallback" id="fallbackMoodBtn" type="button">說不上來也沒關係，先陪我一下 →</button>
     </section>
     <section class="card" id="breathSection" aria-labelledby="breath-title">
@@ -185,6 +194,26 @@ const moodData={
 const moodButtons=[...document.querySelectorAll(".mood-btn")];
 const moodResponse=document.getElementById("moodResponse");
 const chipsContainer=document.getElementById("chipsContainer");
+const nightNoteInput=document.getElementById("nightNoteInput");
+const nightNoteStatus=document.getElementById("nightNoteStatus");
+const nightNoteStorageKey="somnia-night-note";
+function getTodayDate(){
+ const today=new Date();
+ return [today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
+}
+const savedNightNote=localStorage.getItem(nightNoteStorageKey);
+if(savedNightNote){
+ const note=JSON.parse(savedNightNote);
+ if(note.date===getTodayDate()&&typeof note.content==="string"){
+  nightNoteInput.value=note.content;
+  nightNoteStatus.textContent="記下了，今晚先放這裡。";
+ }
+}
+document.getElementById("saveNightNoteBtn").addEventListener("click",()=>{
+ localStorage.setItem(nightNoteStorageKey,JSON.stringify({date:getTodayDate(),content:nightNoteInput.value}));
+ nightNoteStatus.textContent="記下了，今晚先放這裡。";
+});
+nightNoteInput.addEventListener("input",()=>{nightNoteStatus.textContent="";});
 function renderChips(chips){
  chipsContainer.replaceChildren();
  if(!chips.length){chipsContainer.style.display="none";return;}
